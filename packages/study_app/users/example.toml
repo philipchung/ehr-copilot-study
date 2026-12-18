@@ -1,0 +1,46 @@
+# Generate a unique password for each account before use.
+# Copy this file to an environment-specific private user file, such as
+# `dev.toml` or `production.toml`, and replace the example accounts before
+# loading users into study_app. Do not commit real user files.
+#
+# Required fields for each `[[users]]` entry:
+# - username
+# - email
+# - password
+#
+# Optional fields:
+# - display_name: defaults to a title-cased version of the username
+# - roles: defaults to ["RATER"]
+# - active_secondary_review_pool: defaults to true for raters, false otherwise
+# - force_password_reset: defaults to false; set true to require an immediate password change after first login
+
+[[users]]
+username = "admin"
+email = "demo+admin@example.org"
+password = "GENERATE-A-UNIQUE-PASSWORD"
+display_name = "Study Admin"
+roles = ["ADMIN"]
+force_password_reset = true
+
+[[users]]
+username = "rater-a"
+email = "demo+ratera@example.org"
+password = "GENERATE-A-UNIQUE-PASSWORD"
+display_name = "Avery Chen"
+force_password_reset = true
+
+[[users]]
+username = "rater-b"
+email = "demo+raterb@example.org"
+password = "GENERATE-A-UNIQUE-PASSWORD"
+display_name = "Jordan Patel"
+force_password_reset = true
+
+[[users]]
+username = "dual"
+email = "demo+dual@example.org"
+password = "GENERATE-A-UNIQUE-PASSWORD"
+display_name = "Priya Shah"
+roles = ["ADMIN", "RATER"]
+active_secondary_review_pool = true
+force_password_reset = true

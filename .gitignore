@@ -1,0 +1,37 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Node dependencies
+node_modules/
+
+# Project Specific
+.DS_Store
+.nfs*
+.tmp*
+.local/
+/_cache/
+/$tmpdir/
+/test-results/
+.study_app/
+.study_app_backups/
+pgdump-*.sql.gz
+*.pgdump
+*.pgdump.list
+*.pgdump.sha256
+*.pgdump.metadata
+packages/study_app/.study_app/
+packages/study_app/users/*.toml
+!packages/study_app/users/example.toml
+packages/study_app/.env
+packages/study_app/frontend/.study_app/
+packages/study_app/frontend/playwright-report/
+packages/study_app/frontend/test-results/
+*.tsbuildinfo

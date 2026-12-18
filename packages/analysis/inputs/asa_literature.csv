@@ -1,0 +1,17 @@
+label,n,weighting,kappa,lower,upper,interval_kind,reference_id,comparator,plotted
+"Challa, 2025 · GPT-4",203,Linear,0.6,0.51,0.69,95% CI,challa2025,AI vs clinician,true
+"Challa, 2025 · study reviewer vs anesthesiologist",203,Linear,0.72,0.62,0.81,95% CI,challa2025,Clinician vs clinician,true
+"Cuvillon, 2011 · clinical vs blinded record assessment",1357,Linear,0.53,0.49,0.56,95% CI,cuvillon2011,Clinician vs clinician,true
+"Zhuang, 2026 · GPT-4o",236,Quadratic,0.38,,,CI not reported,zhuang2026,AI vs clinician,true
+"Iwabu, 2026 · GPT-5.2 and Gemini 3",32,Quadratic,,0.46,0.74,"Range, not CI",iwabu2026,AI vs clinician,true
+"Di Maio, 2026 · GPT-5.2",101,Quadratic,0.884,0.792,0.952,95% CI,dimaio2026,AI vs clinician,true
+"Di Maio, 2026 · 2 orthopedic surgeons",101,Quadratic,0.713,0.559,0.828,95% CI,dimaio2026,Clinician vs clinician,true
+"Tønsager, 2020 · 6 in-hospital anesthesiologists",301,Quadratic,,0.77,0.85,"Range, not CI",tonsager2020,Clinician vs clinician,true
+"Ringdal, 2013 · 10 trauma registry coders",50,Quadratic,,0.66,0.96,"Range, not CI",ringdal2013,Clinician vs clinician,true
+"Yoon, 2024 · 5 anesthesiologists, Fleiss κ",460,Unweighted,0.743,0.731,0.754,95% CI,yoon2024,Clinician vs clinician,true
+"Yoon, 2024 · 3 anesthesiology residents, Fleiss κ",460,Unweighted,0.48,0.463,0.498,95% CI,yoon2024,Clinician vs clinician,true
+"Ringdal, 2013 · 10 trauma registry coders",50,Unweighted,,0.36,0.75,"Range, not CI",ringdal2013,Clinician vs clinician,true
+"De Cassai, 2019 · 601 raters, vignettes, Fleiss κ",8,Unweighted,0.38,,,CI unavailable,decassai2019,Clinician vs clinician,true
+"Turan, 2024 · GPT-4",2851,Not specified,0.858,,,CI unavailable,turan2024,AI vs clinician,true
+"Sankar, 2014 · clinic vs OR anesthesiologists",10864,Not specified,0.61,0.6,0.62,95% CI,sankar2014,Clinician vs clinician,true
+"Riley, 2014 · 151 anesthesiologists, vignettes",10,Not specified,0.4,,,CI unavailable,riley2014,Clinician vs clinician,true

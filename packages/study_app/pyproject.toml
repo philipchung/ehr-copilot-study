@@ -1,0 +1,29 @@
+[project]
+name = "study-app"
+version = "0.1.0"
+description = "Server-backed study workflow application for ChatEHR pre-op raters and admins"
+requires-python = ">=3.11"
+dependencies = [
+    "alembic>=1.16,<2.0.0",
+    "fastapi>=0.115,<1.0.0",
+    "pydantic-settings>=2.10,<3.0.0",
+    "pydantic>=2.12.4,<3.0.0",
+    "pyarrow>=20.0,<22.0.0",
+    "psycopg[binary]>=3.2,<4.0.0",
+    "python-multipart>=0.0.20,<1.0.0",
+    "scipy>=1.14",
+    "sqlmodel>=0.0.24,<1.0.0",
+    "typer>=0.16,<1.0.0",
+    "utils",
+    "uvicorn>=0.35,<1.0.0",
+]
+
+[project.scripts]
+study-app = "study_app.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+utils = { workspace = true }

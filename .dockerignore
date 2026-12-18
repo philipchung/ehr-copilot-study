@@ -1,0 +1,53 @@
+# VCS
+.git/
+.gitignore
+
+# Local environment files
+packages/study_app/.env
+packages/study_app/.env.*
+!packages/study_app/.env.example
+
+# Private seeded users
+packages/study_app/users/*.toml
+!packages/study_app/users/example.toml
+
+# TLS material and runtime state
+.ssl/
+.study_app/
+.study_app_backups/
+packages/study_app/.study_app/
+packages/study_app/frontend/.study_app/
+pgdump-*.sql.gz
+*.pgdump
+*.pgdump.list
+*.pgdump.sha256
+*.pgdump.metadata
+
+# Python and virtualenv noise
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.ty/
+.venv/
+**/.venv/
+*.egg-info/
+wheels/
+
+# Node and frontend build noise
+node_modules/
+**/node_modules/
+build/
+dist/
+coverage/
+*.tsbuildinfo
+packages/study_app/frontend/playwright-report/
+packages/study_app/frontend/test-results/
+
+# Local scratch files
+.DS_Store
+.local/
+/tmp/
+/test-results/
+.tmp-study-debug/

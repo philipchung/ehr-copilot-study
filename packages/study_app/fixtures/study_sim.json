@@ -1,0 +1,101 @@
+{
+  "primary_reviewers_by_role": {
+    "B": "rater-b",
+    "C": "rater-c",
+    "D": "rater-d"
+  },
+  "cohort_raters": ["rater-a", "rater-b", "rater-c", "rater-d"],
+  "active_secondary_review_pool": [
+    "rater-a",
+    "rater-b",
+    "rater-c",
+    "rater-d",
+    "rater-e",
+    "rater-f",
+    "rater-g"
+  ],
+  "runtime_defaults": {
+    "component_1_goal_cases": 12,
+    "component_4_goal_cases": 12,
+    "future_auto_created_blocks_intake_enabled": true
+  },
+  "replacement_reviewers_by_role": {
+    "B": "rater-e",
+    "C": "rater-f",
+    "D": "rater-g"
+  },
+  "cohort_block_case_plans": {
+    "1": [
+      {
+        "label": "COHORT-B1-A",
+        "creator_username": "rater-a",
+        "mrn": "DEMO-COHORT-B1-A",
+        "procedure_name": "Cohort block 1 case A",
+        "reviewers_by_role": {
+          "B": "rater-b",
+          "C": "rater-c",
+          "D": "rater-d"
+        }
+      },
+      {
+        "label": "COHORT-B1-B",
+        "creator_username": "rater-b",
+        "mrn": "DEMO-COHORT-B1-B",
+        "procedure_name": "Cohort block 1 case B",
+        "reviewers_by_role": {
+          "B": "rater-c",
+          "C": "rater-d",
+          "D": "rater-a"
+        }
+      }
+    ],
+    "2": [
+      {
+        "label": "COHORT-B2-C",
+        "creator_username": "rater-c",
+        "mrn": "DEMO-COHORT-B2-C",
+        "procedure_name": "Cohort block 2 case C",
+        "reviewers_by_role": {
+          "B": "rater-d",
+          "C": "rater-a",
+          "D": "rater-b"
+        }
+      },
+      {
+        "label": "COHORT-B2-D",
+        "creator_username": "rater-d",
+        "mrn": "DEMO-COHORT-B2-D",
+        "procedure_name": "Cohort block 2 case D",
+        "reviewers_by_role": {
+          "B": "rater-a",
+          "C": "rater-b",
+          "D": "rater-c"
+        }
+      }
+    ],
+    "3": [
+      {
+        "label": "COHORT-B3-A",
+        "creator_username": "rater-a",
+        "mrn": "DEMO-COHORT-B3-A",
+        "procedure_name": "Cohort block 3 case A",
+        "reviewers_by_role": {
+          "B": "rater-c",
+          "C": "rater-d",
+          "D": "rater-b"
+        }
+      },
+      {
+        "label": "COHORT-B3-C",
+        "creator_username": "rater-c",
+        "mrn": "DEMO-COHORT-B3-C",
+        "procedure_name": "Cohort block 3 case C",
+        "reviewers_by_role": {
+          "B": "rater-b",
+          "C": "rater-a",
+          "D": "rater-d"
+        }
+      }
+    ]
+  }
+}

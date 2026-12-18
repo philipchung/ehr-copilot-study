@@ -1,0 +1,28 @@
+[project]
+name = "simulation"
+version = "0.1.0"
+description = "Clinical study simulation package"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel>=7.2.0",
+    "ipywidgets>=8.1.8",
+    "matplotlib>=3.10.8",
+    "pandas>=3.0.2",
+    "scipy>=1.14",
+    "seaborn>=0.13.2",
+    "study-app",
+    "tqdm>=4.66",
+    "typer>=0.16,<1.0.0",
+    "utils",
+]
+
+[project.scripts]
+preop-sim = "simulation.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+study-app = { workspace = true }
+utils = { workspace = true }

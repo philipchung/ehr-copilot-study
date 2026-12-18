@@ -1,0 +1,347 @@
+{
+  "primary_key": [
+    "case_id",
+    "rater_role",
+    "question"
+  ],
+  "columns": {
+    "case_id": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "pattern": "C[0-9]{3}"
+    },
+    "analyzed": {
+      "level": "case",
+      "type": "bool",
+      "nullable": false
+    },
+    "exclusion_reason": {
+      "level": "case",
+      "type": "string",
+      "nullable": true,
+      "values": [
+        "Postoperative information in AI chart review"
+      ]
+    },
+    "in_subset": {
+      "level": "case",
+      "type": "bool",
+      "nullable": false
+    },
+    "specialty_category": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "Cardiothoracic & Vascular Surgery",
+        "Cutaneous & Reconstructive Surgery",
+        "General Surgery",
+        "Head & Neck Surgery",
+        "Neurosurgery",
+        "Orthopedic Surgery & Podiatry",
+        "Procedural Services (NORA)",
+        "Urologic & Gynecologic Surgery"
+      ]
+    },
+    "age_years": {
+      "level": "case",
+      "type": "float",
+      "nullable": false,
+      "minimum": 0,
+      "maximum": 90
+    },
+    "sex": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "Female",
+        "Male"
+      ]
+    },
+    "race": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "American Indian or Alaska Native",
+        "Asian",
+        "Black or African American",
+        "Native Hawaiian or Other Pacific Islander",
+        "White",
+        "Other",
+        "Missing"
+      ]
+    },
+    "ethnicity": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "Hispanic or Latino",
+        "Not Hispanic or Latino",
+        "Missing"
+      ]
+    },
+    "case_classification": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "outpatient_elective",
+        "inpatient_urgent"
+      ]
+    },
+    "rater_service": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "OR",
+        "inpatient_preop_service"
+      ]
+    },
+    "asa_class_clinician": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ]
+    },
+    "asa_class_ai": {
+      "level": "case",
+      "type": "string",
+      "nullable": true,
+      "values": [
+        "I",
+        "II",
+        "III",
+        "IV",
+        "V",
+        "VI"
+      ]
+    },
+    "lookback_window": {
+      "level": "case",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "1 year",
+        "6 months",
+        "1 day",
+        "Custom"
+      ]
+    },
+    "ai_output_error": {
+      "level": "case",
+      "type": "string",
+      "nullable": true,
+      "values": [
+        "Reproduced the prompt",
+        "Wrong procedure"
+      ]
+    },
+    "timing_pair_retained": {
+      "level": "case",
+      "type": "bool",
+      "nullable": true
+    },
+    "rater_role": {
+      "level": "assignment",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "case_clinician",
+        "reviewer_1",
+        "reviewer_2",
+        "ai_review_clinician"
+      ]
+    },
+    "clinician_id": {
+      "level": "assignment",
+      "type": "string",
+      "nullable": false,
+      "pattern": "R[0-9]{2}"
+    },
+    "clinician_training_level": {
+      "level": "clinician",
+      "type": "string",
+      "nullable": false,
+      "values": [
+        "Resident",
+        "Attending",
+        "CRNA"
+      ]
+    },
+    "clinician_board_certified": {
+      "level": "clinician",
+      "type": "bool",
+      "nullable": false
+    },
+    "clinician_fellowship": {
+      "level": "clinician",
+      "type": "bool",
+      "nullable": true
+    },
+    "clinician_years_experience": {
+      "level": "clinician",
+      "type": "float",
+      "nullable": false,
+      "minimum": 0,
+      "maximum": 90
+    },
+    "planning_minutes": {
+      "level": "assignment",
+      "type": "float",
+      "nullable": true,
+      "minimum": 0
+    },
+    "additional_manual_review": {
+      "level": "assignment",
+      "type": "bool",
+      "nullable": true
+    },
+    "additional_manual_review_reason": {
+      "level": "assignment",
+      "type": "codes",
+      "nullable": true,
+      "values": [
+        "prior_anesthetic_airway",
+        "clinical_data_detail",
+        "procedure_indication",
+        "case_logistics",
+        "content_clarification",
+        "temporal_currency",
+        "risk_classification"
+      ]
+    },
+    "question_type": {
+      "level": "question",
+      "type": "string",
+      "nullable": true,
+      "values": [
+        "section",
+        "near_miss",
+        "plan_impact"
+      ]
+    },
+    "question": {
+      "level": "question",
+      "type": "string",
+      "nullable": true,
+      "values": [
+        "Patient Info",
+        "Indication",
+        "Recent Events",
+        "Red Flags",
+        "Allergies",
+        "Airway & Lines",
+        "Anesthesia History",
+        "Past Medical History",
+        "Past Surgical History",
+        "Social History",
+        "Cardiopulmonary Data",
+        "Labs",
+        "Vitals",
+        "Medications",
+        "Other Considerations",
+        "Near Miss",
+        "Plan Impact"
+      ]
+    },
+    "question_order": {
+      "level": "question",
+      "type": "int",
+      "nullable": true,
+      "minimum": 1,
+      "maximum": 17
+    },
+    "response": {
+      "level": "question",
+      "type": "string",
+      "nullable": true,
+      "values": [
+        "Helpful",
+        "Not Helpful",
+        "Harmful",
+        "Yes",
+        "No",
+        "Changed Plan",
+        "Refined Plan",
+        "Confirmed Plan",
+        "No Impact"
+      ]
+    },
+    "harm_severity": {
+      "level": "question",
+      "type": "int",
+      "nullable": true,
+      "minimum": 0,
+      "maximum": 4
+    },
+    "operational_consequence": {
+      "level": "question",
+      "type": "int",
+      "nullable": true,
+      "minimum": 0,
+      "maximum": 2
+    },
+    "error_type": {
+      "level": "question",
+      "type": "string",
+      "nullable": true,
+      "values": [
+        "Omission",
+        "Presentation or interpretation concern",
+        "Incorrect or unsupported content",
+        "Other",
+        "No AI defect identified"
+      ]
+    },
+    "error_subtype": {
+      "level": "question",
+      "type": "string",
+      "nullable": true,
+      "values": [
+        "Fabricated content"
+      ]
+    },
+    "omission_domain": {
+      "level": "question",
+      "type": "codes",
+      "nullable": true,
+      "values": [
+        "Cardiac testing or devices",
+        "Prior airway management",
+        "Prior anesthetic course or complication",
+        "Medications or hold instructions",
+        "Care logistics",
+        "Existing vascular access",
+        "Allergy",
+        "Recent events, laboratory results, or social history"
+      ]
+    },
+    "lookback_attributed": {
+      "level": "question",
+      "type": "bool",
+      "nullable": true
+    },
+    "assessment_disagreement": {
+      "level": "question",
+      "type": "bool",
+      "nullable": true
+    },
+    "excessive_or_irrelevant_detail": {
+      "level": "question",
+      "type": "bool",
+      "nullable": true
+    }
+  }
+}

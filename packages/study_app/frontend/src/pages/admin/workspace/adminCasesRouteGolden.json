@@ -1,0 +1,137 @@
+[
+  {
+    "name": "browse_cases_all",
+    "backendArgs": {
+      "mode": "live",
+      "view": "cases"
+    },
+    "expectedSearch": {
+      "workspace": "browse",
+      "mode": "live",
+      "view": "cases",
+      "block_scope": "all"
+    }
+  },
+  {
+    "name": "live_admin_queue_task_focus_forces_task_view",
+    "backendArgs": {
+      "admin_queue": "yes",
+      "block_id": "11111111-1111-1111-1111-111111111111",
+      "case_id": "CASE-123",
+      "mode": "live",
+      "role": "B",
+      "task_id": "CASE-123:anes_b_evaluation",
+      "view": "cases"
+    },
+    "expectedSearch": {
+      "workspace": "browse",
+      "mode": "live",
+      "view": "task",
+      "block_scope": "block",
+      "block_id": "11111111-1111-1111-1111-111111111111",
+      "admin_queue": "yes",
+      "focus_case_id": "CASE-123",
+      "focus_task_id": "CASE-123:anes_b_evaluation",
+      "focus_role": "B"
+    }
+  },
+  {
+    "name": "invalid_admin_queue_and_role_are_omitted",
+    "backendArgs": {
+      "admin_queue": "maybe",
+      "mode": "live",
+      "role": "lead",
+      "view": "task"
+    },
+    "expectedSearch": {
+      "workspace": "browse",
+      "mode": "live",
+      "view": "task",
+      "block_scope": "all"
+    }
+  },
+  {
+    "name": "task_focus_forces_task_view_without_admin_queue",
+    "backendArgs": {
+      "case_id": "CASE-456",
+      "mode": "live",
+      "role": "C",
+      "task_id": "CASE-456:anes_c_evaluation",
+      "view": "cases"
+    },
+    "expectedSearch": {
+      "workspace": "browse",
+      "mode": "live",
+      "view": "task",
+      "block_scope": "all",
+      "focus_case_id": "CASE-456",
+      "focus_task_id": "CASE-456:anes_c_evaluation",
+      "focus_role": "C"
+    }
+  },
+  {
+    "name": "planner_preview_scrubs_case_view_and_admin_queue",
+    "backendArgs": {
+      "admin_queue": "yes",
+      "block_id": "22222222-2222-2222-2222-222222222222",
+      "mode": "preview",
+      "view": "cases"
+    },
+    "expectedSearch": {
+      "workspace": "planner",
+      "mode": "preview",
+      "view": "task",
+      "block_scope": "block",
+      "block_id": "22222222-2222-2222-2222-222222222222",
+      "plan_selection": "working_draft"
+    }
+  },
+  {
+    "name": "phase_1_block_infers_live_browse",
+    "backendArgs": {
+      "block_id": "33333333-3333-3333-3333-333333333333",
+      "view": "rater"
+    },
+    "blockPhase": "phase_1_active",
+    "expectedSearch": {
+      "workspace": "browse",
+      "mode": "live",
+      "view": "rater",
+      "block_scope": "block",
+      "block_id": "33333333-3333-3333-3333-333333333333"
+    }
+  },
+  {
+    "name": "phase_2_queue_block_infers_preview_planner",
+    "backendArgs": {
+      "block_id": "44444444-4444-4444-4444-444444444444",
+      "view": "rater"
+    },
+    "blockPhase": "phase_2_queue",
+    "expectedSearch": {
+      "workspace": "planner",
+      "mode": "preview",
+      "view": "rater",
+      "block_scope": "block",
+      "block_id": "44444444-4444-4444-4444-444444444444",
+      "plan_selection": "working_draft"
+    }
+  },
+  {
+    "name": "complete_block_infers_live_browse_matrix",
+    "backendArgs": {
+      "admin_queue": "no",
+      "block_id": "55555555-5555-5555-5555-555555555555",
+      "view": "matrix"
+    },
+    "blockPhase": "complete",
+    "expectedSearch": {
+      "workspace": "browse",
+      "mode": "live",
+      "view": "matrix",
+      "block_scope": "block",
+      "block_id": "55555555-5555-5555-5555-555555555555",
+      "admin_queue": "no"
+    }
+  }
+]

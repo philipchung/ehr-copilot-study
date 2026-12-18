@@ -1,0 +1,98 @@
+# Local demo only. Generate new credentials before use on a shared host.
+services:
+  study_app_postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${STUDY_APP_DB_NAME:-study_app}
+      POSTGRES_USER: ${STUDY_APP_DB_USER:-study_app}
+      POSTGRES_PASSWORD: ${STUDY_APP_DB_PASSWORD:-demo-local-only}
+    ports:
+      - "127.0.0.1:${STUDY_APP_DB_PORT:-55432}:5432"
+    volumes:
+      - study_app_postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-local.sql:/docker-entrypoint-initdb.d/init-local.sql:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${STUDY_APP_DB_USER:-study_app} -d ${STUDY_APP_DB_NAME:-study_app}",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  study_app_api:
+    build:
+      context: ../..
+      dockerfile: packages/study_app/Dockerfile.dev
+    restart: unless-stopped
+    working_dir: /workspace
+    depends_on:
+      study_app_postgres:
+        condition: service_healthy
+    environment:
+      STUDY_APP_ENVIRONMENT: development
+      STUDY_APP_DEBUG: "true"
+      STUDY_APP_DATABASE_URL: postgresql+psycopg://study_app:${STUDY_APP_DB_PASSWORD:-demo-local-only}@study_app_postgres:5432/study_app
+      STUDY_APP_E2E_DATABASE_URL: postgresql+psycopg://study_app:${STUDY_APP_DB_PASSWORD:-demo-local-only}@study_app_postgres:5432/study_app_e2e
+      STUDY_APP_PASSWORD_SALT: ${STUDY_APP_PASSWORD_SALT:-demo-salt-replace-before-use}
+      STUDY_APP_EXPORTS_DIR: ${STUDY_APP_PRIMARY_EXPORT_CONTAINER_DIR:-/var/lib/study_app/exports}
+      STUDY_APP_BACKUP_DIR: ${STUDY_APP_PRIMARY_BACKUP_CONTAINER_DIR:-/var/lib/study_app/backups}
+      STUDY_APP_SECONDARY_EXPORT_DIR: ${STUDY_APP_SECONDARY_EXPORT_CONTAINER_DIR:-/mnt/study_app_secondary/exports}
+      STUDY_APP_SECONDARY_BACKUP_DIR: ${STUDY_APP_SECONDARY_BACKUP_CONTAINER_DIR:-/mnt/study_app_secondary/backups}
+    command:
+      [
+        "sh",
+        "-lc",
+        "uv run study-app migrate && uv run study-app run-api --host 0.0.0.0 --port 8740",
+      ]
+    ports:
+      - "127.0.0.1:${STUDY_APP_API_PORT:-8740}:8740"
+    volumes:
+      - ../..:/workspace
+      - study_app_uv_cache:/root/.cache/uv
+      - type: bind
+        source: ${STUDY_APP_PRIMARY_EXPORT_HOST_DIR:-.study_app/exports}
+        target: ${STUDY_APP_PRIMARY_EXPORT_CONTAINER_DIR:-/var/lib/study_app/exports}
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ${STUDY_APP_PRIMARY_BACKUP_HOST_DIR:-.study_app/backups}
+        target: ${STUDY_APP_PRIMARY_BACKUP_CONTAINER_DIR:-/var/lib/study_app/backups}
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ${STUDY_APP_SECONDARY_EXPORT_HOST_DIR:-.study_app/secondary-exports}
+        target: ${STUDY_APP_SECONDARY_EXPORT_CONTAINER_DIR:-/mnt/study_app_secondary/exports}
+        bind:
+          create_host_path: true
+      - type: bind
+        source: ${STUDY_APP_SECONDARY_BACKUP_HOST_DIR:-.study_app/secondary-backups}
+        target: ${STUDY_APP_SECONDARY_BACKUP_CONTAINER_DIR:-/mnt/study_app_secondary/backups}
+        bind:
+          create_host_path: true
+
+  study_app_frontend:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /workspace/packages/study_app/frontend
+    depends_on:
+      - study_app_api
+    command:
+      [
+        "sh",
+        "-lc",
+        "npm ci && VITE_HOST=0.0.0.0 VITE_PORT=5174 VITE_API_PROXY_TARGET=http://study_app_api:8740 npm run dev",
+      ]
+    ports:
+      - "127.0.0.1:${STUDY_APP_FRONTEND_PORT:-5174}:5174"
+    volumes:
+      - ../..:/workspace
+      - study_app_frontend_node_modules:/workspace/packages/study_app/frontend/node_modules
+
+
+volumes:
+  study_app_postgres_data:
+  study_app_uv_cache:
+  study_app_frontend_node_modules:

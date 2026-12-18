@@ -1,0 +1,20 @@
+[project]
+name = "analysis"
+version = "1.0.0"
+description = "Analysis and figure code for the electronic health record copilot study"
+requires-python = "==3.11.*"
+# Exact pins, not ranges, so that a rerun renders the same figures.
+dependencies = [
+    "matplotlib==3.10.8",
+    "numpy==2.4.4",
+    "openpyxl==3.1.5",
+    "pandas==3.0.2",
+    "pillow",
+    "pyarrow==21.0.0",
+    "scikit-learn==1.9.0",
+    "scipy==1.17.1",
+]
+
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9.0"]
+build-backend = "uv_build"

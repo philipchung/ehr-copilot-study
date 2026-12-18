@@ -1,0 +1,153 @@
+{
+  "7": [
+    [
+      "Weight",
+      "Imbalance penalized",
+      "Selected weight"
+    ],
+    [
+      "Subset selection"
+    ],
+    [
+      "x: Subset size",
+      "Deviation of the running proportion of accrued cases selected into the subset from the target of 60 per 250."
+    ],
+    [
+      "y: Specialty balance",
+      "Deviation from equal representation of the eight surgical specialty categories in the subset."
+    ],
+    [
+      "z: Clinician contribution",
+      "Deviation of each case clinician’s share of subset cases from that clinician’s share of accrued cases."
+    ],
+    [
+      "Rater assignment"
+    ],
+    [
+      "a: Workload balance",
+      "Deviation from an equal share of assignments among active, eligible raters within a rater role."
+    ],
+    [
+      "b: Repeated pairing",
+      "Repeated assignment of a rater to the same case clinician’s cases within a rater role."
+    ],
+    [
+      "c: Directional balance",
+      "Difference between how often two clinicians reviewed each other’s cases within a rater role; mutual review is allowed."
+    ],
+    [
+      "d: Specialty distribution",
+      "Concentration of a specialty’s cases among few raters within a rater role."
+    ]
+  ],
+  "8": [
+    [
+      "Criterion",
+      "Definition"
+    ],
+    [
+      "a. Feasibility checks (setting rejected in simulations if any check failed)"
+    ],
+    [
+      "Missing reviewer 1",
+      "An accrued case had no reviewer 1."
+    ],
+    [
+      "Missing reviewer 2 or AI-review clinician",
+      "A subset case lacked a reviewer 2 or an AI-review clinician."
+    ],
+    [
+      "Rater not case-naïve",
+      "An assigned reviewer 1, reviewer 2 or AI-review clinician had previously cared for the patient or was the case clinician who registered the case."
+    ],
+    [
+      "Unfilled rater slot",
+      "A review slot remained empty for any reason, including slots deliberately held over to a later week."
+    ],
+    [
+      "b. Screening objectives: Each objective was first averaged over the simulation runs within each of the 252 environments. Specialty imbalance and workload deviation then used the worst (largest) environment average; repeated pairings used the mean of the environment averages."
+    ],
+    [
+      "Total specialty imbalance (y)",
+      "Sum, across the eight surgical specialty categories, of the absolute difference between each category’s number of subset cases and an equal split."
+    ],
+    [
+      "Largest single-specialty imbalance (y)",
+      "The largest such difference for any one category."
+    ],
+    [
+      "Workload deviation (a)",
+      "The largest difference between any rater’s number of assignments and an equal share within the same rater role."
+    ],
+    [
+      "Repeated pairings (b)",
+      "The number of times the same rater was assigned another case from the same case clinician within a rater role."
+    ],
+    [
+      "c. Ranking criteria (in priority order)"
+    ],
+    [
+      "1. Total specialty imbalance (y)",
+      "As defined in B."
+    ],
+    [
+      "2. Largest single-specialty imbalance (y)",
+      "As defined in B."
+    ],
+    [
+      "3. Clinician contribution imbalance (z)",
+      "Sum, across case clinicians, of the absolute difference between each clinician’s number of subset cases and the number expected from that clinician’s share of accrued cases."
+    ],
+    [
+      "4. Workload deviation (a)",
+      "As defined in B."
+    ],
+    [
+      "5. Repeated pairings (b)",
+      "As defined in B."
+    ],
+    [
+      "6. Directional imbalance (c)",
+      "For each pair of clinicians, the difference between how often each reviewed the other’s cases within a rater role; the largest difference is used."
+    ],
+    [
+      "7. Subset size gap (x)",
+      "The absolute gap between the proportion of accrued cases selected into the subset and the target of 60 subset cases per 250 accrued cases."
+    ]
+  ],
+  "9": [
+    [
+      "Stage",
+      "Settings evaluated",
+      "Frontier size, coded settings",
+      "Frontier members, new/retained",
+      "Churn (%)",
+      "Worst-case composite regret improvement (%)",
+      "Priority-ordered regret improvement (%)"
+    ],
+    [
+      "Initial (Sobol)"
+    ],
+    [
+      "Refinement 1"
+    ],
+    [
+      "Refinement 2"
+    ],
+    [
+      "Refinement 3"
+    ],
+    [
+      "Refinement 4"
+    ],
+    [
+      "Refinement 5"
+    ],
+    [
+      "Refinement 6"
+    ],
+    [
+      "Final confirmation"
+    ]
+  ]
+}

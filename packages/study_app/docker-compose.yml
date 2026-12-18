@@ -1,0 +1,18 @@
+# Local demo only. Generate new credentials before use on a shared host.
+services:
+  study_app_postgres:
+    image: postgres:17
+    container_name: study_app_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: study_app
+      POSTGRES_USER: study_app
+      POSTGRES_PASSWORD: ${STUDY_APP_DB_PASSWORD:-demo-local-only}
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - study_app_postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init-local.sql:/docker-entrypoint-initdb.d/init-local.sql:ro
+
+volumes:
+  study_app_postgres_data:

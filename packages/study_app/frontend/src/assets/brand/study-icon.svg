@@ -1,0 +1,38 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="studyIconBg" x1="11" y1="10" x2="54" y2="55" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#94A4C5"/>
+      <stop offset="0.58" stop-color="#4A607F"/>
+      <stop offset="1" stop-color="#B48943"/>
+    </linearGradient>
+    <radialGradient id="studyIconGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(24 18) rotate(44.7) scale(20 14)">
+      <stop stop-color="#FFD687" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#FFD687" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="studyIconShadow" x="0" y="1" width="64" height="63" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="8"/>
+      <feGaussianBlur stdDeviation="6"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.07 0 0 0 0 0.1 0 0 0 0 0.16 0 0 0 0.22 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+  </defs>
+  <g filter="url(#studyIconShadow)">
+    <rect x="10" y="9" width="44" height="44" rx="15" fill="url(#studyIconBg)"/>
+    <rect x="10" y="9" width="44" height="44" rx="15" fill="url(#studyIconGlow)"/>
+    <rect x="10.5" y="9.5" width="43" height="43" rx="14.5" stroke="#F7F1E142"/>
+  </g>
+  <path d="M25.25 21.5H37.146L43.5 27.846V43.25C43.5 45.045 42.045 46.5 40.25 46.5H25.25C23.4551 46.5 22 45.045 22 43.25V24.75C22 22.9551 23.4551 21.5 25.25 21.5Z" fill="#FBF5E7"/>
+  <path d="M37.146 21.5V27.125C37.146 27.525 37.471 27.85 37.871 27.85H43.5" fill="#ECD39F"/>
+  <path d="M37.146 21.5V27.125C37.146 27.525 37.471 27.85 37.871 27.85H43.5" stroke="#E3BE72" stroke-width="1.2" stroke-linejoin="round"/>
+  <circle cx="28.25" cy="31" r="1.55" fill="#274059"/>
+  <circle cx="28.25" cy="36.5" r="1.55" fill="#274059"/>
+  <circle cx="28.25" cy="42" r="1.55" fill="#274059"/>
+  <path d="M32.25 31H39.25" stroke="#274059" stroke-width="2.05" stroke-linecap="round"/>
+  <path d="M32.25 36.5H39.25" stroke="#274059" stroke-width="2.05" stroke-linecap="round"/>
+  <path d="M32.25 42H37.25" stroke="#274059" stroke-width="2.05" stroke-linecap="round"/>
+  <path d="M46.875 15L48.3946 18.4804L51.875 20L48.3946 21.5196L46.875 25L45.3554 21.5196L41.875 20L45.3554 18.4804L46.875 15Z" fill="#FFD687"/>
+  <circle cx="46.875" cy="20" r="1.375" fill="#FFF5DD"/>
+</svg>
